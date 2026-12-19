@@ -36,7 +36,7 @@ Claude, OpenAI, Xcode, Swift, Kotlin, Figma
 - Chado: a caffeine tracker with tea rituals for iPhone, made with friends and AI. Coming to the App Store.
 
 ## Book
-- Tea Farm: A Book About Tea. Written with ChatGPT from his spoken story, AI made the illustrations. Kindle e-book in Russian: https://www.amazon.com/dp/B0DXPKM27Y
+- Tea Farm: A Book About Tea. Written with ChatGPT from his spoken story, AI made the illustrations. Printed edition, in Russian.
 
 ## Social media
 - Instagram: https://www.instagram.com/vlad.chai/

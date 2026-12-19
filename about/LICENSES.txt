@@ -72,4 +72,4 @@ SOFTWARE.
 
 Instagram is a trademark of Instagram, LLC (Meta). The app icons on this page are the author's own apps.
 The rating digits use a subset of Nunito (https://github.com/googlefonts/nunito), Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org), only on devices without SF Rounded.
-Brand logos: Simple Icons (CC0 1.0). Instagram, TikTok, YouTube and X are trademarks of their owners.
+Brand logos: Simple Icons (CC0 1.0). Claude, OpenAI, Xcode, Swift, Kotlin, Figma, Instagram, TikTok, YouTube and X are trademarks of their owners.
