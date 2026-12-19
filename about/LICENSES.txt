@@ -71,3 +71,23 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Instagram is a trademark of Instagram, LLC (Meta). The app icons on this page are the author's own apps.
+
+---
+
+Added 19.12.2026 (also used on the main page):
+
+2. Simple Icons (https://simpleicons.org), simple-icons v16.41.0 — CC0 1.0 Universal (public domain dedication). Used: apple, android, telegram, ton, line.
+   Brand names and logos are trademarks of their owners (Apple, Google, Telegram, TON Foundation, LY Corporation); shown only to name the platforms and partners.
+
+3. Bootstrap Icons (https://icons.getbootstrap.com), bootstrap-icons v1.13.2 — MIT License, Copyright (c) 2019-2024 The Bootstrap Authors. Used: windows, amazon.
+   Windows is a trademark of Microsoft; Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.
+
+4. Phosphor Icons (https://phosphoricons.com), @phosphor-icons/core v2.1.1 — MIT License, Copyright (c) 2020 Phosphor Icons. Used: star-fill (rating stars).
+
+5. Kaia logo — official mark from kaia.io (media kit). Trademark of the Kaia Foundation; shown only to name the partner of the Tea Farm case.
+
+6. Flag of the United Arab Emirates — Wikimedia Commons, public domain.
+
+7. Laurel in the rating badges — our own asset (onboarding of PDF Editor, "introWelcomeLaurel").
+
+The MIT License text above applies to the MIT-licensed sets listed here with their own copyright lines.
