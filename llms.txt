@@ -1,0 +1,45 @@
+# Vlad Chai
+
+> Vlad Chai is a product designer, product manager and vibe coder. Since 2020 he has designed 94 apps. 50 of them shipped, with 126 million downloads in total. Since September 2026 he builds whole apps himself with AI, using Claude and OpenAI.
+
+Website: https://vladchai.com/
+
+## What he does now
+- Grows the apps of the company he runs with partners
+- Makes his own iOS products
+- Builds AI CRM systems that automate the business inside the company
+- Automates the work of support, QA, development and design with AI
+- Vibe codes iOS, Android and SaaS apps with AI
+- Builds in public on social media
+
+## Path
+- 2014: started in IT and internet products
+- 2020: designed all the apps in Figma
+- 2023: made Tea Farm, a tea game, with friends and early AI
+- September 2026: became a vibe coder who designs, codes and releases whole apps with AI
+
+## Tools
+Claude, OpenAI, Xcode, Swift, Kotlin, Figma
+
+## Apps (totals across all stores, December 2026)
+- PDF Editor (iOS): 27M+ downloads, rated 4.5 from 211K ratings
+- Authenticator (iOS, Android): 24M+ downloads, rated 4.7 from 133K ratings
+- Office 7 (iOS, macOS): 3M+ downloads, rated 4.6 from 14K ratings
+- Spreadsheets (iOS, macOS, Windows): 4M+ downloads, rated 4.6 from 19K ratings
+- Presentation (iOS): 2M+ downloads, rated 4.3 from 19K ratings
+- QR Code Reader (iOS): 14M+ downloads, rated 4.5 from 253K ratings
+- Printer (iOS, Android): 14M+ downloads, rated 4.1 from 61K ratings
+- AI Note Taker (iOS): 1.2M+ downloads, rated 4.7 from 5.3K ratings
+
+## Tea Farm and Chado
+- Tea Farm: a game about a tea farm for iPhone, Telegram and LINE. TON Hackathon finalist in 2024, had a stand at TON Gateway in Dubai in November 2024.
+- Chado: a caffeine tracker with tea rituals for iPhone, made with friends and AI. Coming to the App Store.
+
+## Book
+- Tea Farm: A Book About Tea. Written with ChatGPT from his spoken story, AI made the illustrations. Kindle e-book in Russian: https://www.amazon.com/dp/B0DXPKM27Y
+
+## Social media
+- Instagram: https://www.instagram.com/vlad.chai/
+- TikTok: https://www.tiktok.com/@vladchai1
+- YouTube: https://www.youtube.com/@vlad_chai
+- X: https://x.com/vladchai
