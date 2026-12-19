@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vlad Chai — I design and ship apps</title>
+<meta name="description" content="Vlad Chai: 50+ apps for iOS, Mac and Android since 2020, about 120M downloads. Now building with AI agents, in public.">
+<meta name="theme-color" content="#ffffff">
+<!-- TODO: before publishing, make og:url and og:image absolute (https://vladchai.com/...) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Vlad Chai — I design and ship apps">
+<meta property="og:description" content="50+ apps since 2020, about 120M downloads. Now building with AI agents, in public.">
+<meta property="og:image" content="https://vladchai.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='34' fill='%23fff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<!-- /about (19.12.2026, local draft): who Vlad is, so people follow. One action only: Follow on Instagram (link: build.js → FOLLOW_URL).
+     Light version of the v5 look: system font stack only (no web-font files), Liquid Glass tiles; interface icons Lucide (ISC) + Phosphor Instagram (MIT) from one sprite (build.js → ICONS, licences in LICENSES.txt). No store logos. Facts: product/EXPERTISE.md §7,
+     product/APPS-CATALOG.md, product/SHOWCASE-DATA.md, content/brief/BRIEF.md. No services, forms, store links or developer name. -->
+<style>
+  :root {
+    --bg: #fff; --bg-2: #f5f5f7; --ink: #1d1d1f; --ink-2: #6e6e73; --ink-3: #86868b; --line: #d2d2d7;
+    --accent: #0a84ff; --accent-ink: #0066cc;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --r: 28px; --pad: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.47 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, figure { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .wrap { width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 30; border-radius: 8px; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .ico { width: 20px; height: 20px; flex: none; fill: currentColor; }
+
+  /* The one button: Follow on Instagram */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 17px/1 var(--sans); white-space: nowrap; transition: transform .2s, background .2s;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 12px 28px -14px rgba(10,132,255,.9); }
+  .btn:hover { background: #0077ed; }
+  .btn:active { transform: scale(.98); }
+  .btn .ico { width: 18px; height: 18px; }
+
+  /* Header: light glass bar, name + the same button */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 .5px 0 rgba(0,0,0,.12); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; }
+  .logo { font-weight: 600; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; }
+  .top .btn { min-height: 34px; padding: 0 14px; font-size: 15px; gap: 6px; box-shadow: none; }
+  .top .btn .ico { width: 16px; height: 16px; }
+
+  section { padding: 72px 0; }
+  .alt { background: var(--bg-2); }
+  .h2 { font-size: 34px; line-height: 1.08; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+  .h2 em { font-style: normal; color: var(--accent); }
+  .sub { margin-top: 12px; font-size: 18px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+  .center { text-align: center; }
+  .center .sub { margin-left: auto; margin-right: auto; max-width: 32em; }
+
+  /* Liquid Glass tile (iOS 26/27 look), glyph from the sprite — same as v5 */
+  .t { --c1: #5ac8fa; --c2: #0a5fd8; position: relative; isolation: isolate; display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 22.5%; color: #fff; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 115%, color-mix(in srgb, var(--c1) 55%, transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--c1) 90%, transparent), color-mix(in srgb, var(--c2) 92%, transparent));
+    -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: inset 0 1px 1.5px rgba(255,255,255,.55), inset 0 -1.5px 3px rgba(0,0,0,.12), inset 0 0 12px rgba(255,255,255,.12), 0 12px 24px -12px color-mix(in srgb, var(--c2) 80%, transparent), 0 2px 5px -2px rgba(0,0,0,.2); }
+  .t::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(255,255,255,.2) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,.14) 72%, rgba(255,255,255,.75));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .t::after { content: ""; position: absolute; z-index: 0; left: 7%; right: 7%; top: 3%; height: 46%; border-radius: 45% 45% 50% 50% / 60% 60% 40% 40%; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.04) 75%, transparent); }
+  .t svg { position: relative; z-index: 1; width: 50%; height: 50%; color: #fff; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.2)) drop-shadow(0 0 5px rgba(255,255,255,.22)); }
+  .t.sm { width: 26px; height: 26px; } .t.sm svg { width: 62%; height: 62%; filter: none; }
+  .c1 { --c1: #64d2ff; --c2: #0a5fd8; } .c2 { --c1: #8e8cff; --c2: #4b2bd6; } .c3 { --c1: #e08cff; --c2: #9b2fd9; }
+  .c5 { --c1: #ffc46b; --c2: #ff6a00; } .c6 { --c1: #7ef0a0; --c2: #12a150; } .c4 { --c1: #ff8ab0; --c2: #e3245f; }
+
+  /* Light glass card */
+  .glass { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.95), 0 0 0 .5px rgba(0,0,0,.06), 0 18px 40px -30px rgba(0,0,0,.35); }
+
+  /* 1. Hero: who + photo + three numbers */
+  .hero { position: relative; overflow: hidden; padding: 28px 0 56px; background: linear-gradient(180deg, #fff, #f5f5f7); }
+  .hero::before { content: ""; position: absolute; inset: -10% -30% auto; height: 110%; pointer-events: none; filter: blur(10px); background:
+      radial-gradient(38% 30% at 78% 40%, rgba(10,132,255,.16), transparent 70%),
+      radial-gradient(30% 26% at 20% 62%, rgba(191,90,242,.13), transparent 70%),
+      radial-gradient(22% 20% at 88% 10%, rgba(255,55,95,.09), transparent 70%); }
+  .hero .wrap { position: relative; }
+  .hero-in { display: grid; gap: 28px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .hero h1 { margin-top: 16px; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  .hero h1 mark { padding: 0 .14em; border-radius: .16em; background: var(--accent); color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hero .lead { margin-top: 14px; font-size: 18px; line-height: 1.4; color: var(--ink-2); max-width: 32em; text-wrap: pretty; }
+  .cta { display: grid; justify-items: start; gap: 10px; margin-top: 22px; }
+  .note { font-size: 14px; color: var(--ink-3); }
+  .portrait { position: relative; max-width: 440px; width: 100%; justify-self: center; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--r); box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
+  .portrait figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 20px; }
+  .portrait figcaption b { display: block; font-size: 16px; line-height: 1.2; }
+  .portrait figcaption span { display: block; font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 28px; }
+  .stats li { padding: 14px 12px 14px; border-radius: 20px; }
+  .stats b { display: block; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+  .stats span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.25; color: var(--ink-2); }
+
+  /* 2. Who I am, in a minute: three milestones */
+  .story { display: grid; gap: 12px; margin-top: 32px; }
+  .story li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: start; padding: 20px; border-radius: var(--r); background: #fff; box-shadow: 0 18px 40px -30px rgba(0,0,0,.35); }
+  .story .t { grid-row: span 3; }
+  .story .yr { font-size: 15px; font-weight: 700; color: var(--accent-ink); letter-spacing: .01em; }
+  .story h3 { font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+  .story p { margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--ink-2); }
+
+  /* 3. Numbers bento (v5) */
+  .bento { display: grid; gap: 12px; margin-top: 32px; }
+  .cell { position: relative; overflow: hidden; border-radius: var(--r); background: #fff; padding: 26px 24px; min-height: 200px; }
+  .cell .big { display: block; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+  .cell .cap { display: block; margin-top: 6px; font-size: 17px; color: var(--ink-2); }
+  .cell.soft { background: var(--bg-2); }
+  .cell--dl { background: radial-gradient(120% 90% at 100% 100%, #1d3fb8 0%, #0b1340 45%, #05060f 100%); color: #fff; min-height: 300px; }
+  .cell--dl .big { font-size: 84px; background: linear-gradient(180deg, #fff 30%, #9cc4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cell--dl .cap { color: #a8b6e6; }
+  .bars { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 110px; display: flex; align-items: flex-end; gap: 6px; }
+  .bars i { flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #64d2ff, rgba(10,132,255,.35)); transform-origin: bottom; }
+  .js .bars i { transform: scaleY(.04); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 55ms); }
+  .js .in .bars i { transform: none; }
+  .cell .ttl { margin: 0; text-wrap: balance; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .icons50 { --c: 9; --g: 5px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); margin-top: 22px; }
+  .icons50 img { display: block; width: calc((100% - (var(--c) - 1) * var(--g)) / var(--c) - .1px); height: auto; aspect-ratio: 1; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 3px 6px -3px rgba(0,0,0,.28); }
+  .js .icons50 img { opacity: 0; transform: scale(.6); transition: opacity .4s, transform .5s cubic-bezier(.3,1.4,.5,1); transition-delay: calc(var(--i) * 12ms); }
+  .js .in .icons50 img { opacity: 1; transform: none; }
+  .plat { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+  .plat li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .cell--plat { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .cell--plat .big { font-size: 36px; line-height: 1.05; text-wrap: balance; }
+
+  /* 4. Showcase (v5): 8 apps with public store numbers (data: product/SHOWCASE-DATA.md, 19.12.2026) */
+  .apps8 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0 0; }
+  .app { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 16px 14px; border-radius: var(--r); background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.95), 0 0 0 .5px rgba(0,0,0,.06), 0 18px 40px -30px rgba(0,0,0,.35); }
+  .app > img { width: 56px; height: 56px; border-radius: 22.5%; margin-bottom: 12px; box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 3px 6px -3px rgba(0,0,0,.28); }
+  .app h3 { font-size: 17px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  .app .pf { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+  .app .pf svg { width: 15px; height: 15px; fill: currentColor; }
+  .app .nw { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .app .yr { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+  .app .nums { margin-top: 10px; font-size: 15px; line-height: 1.35; font-weight: 600; }
+  .app .nums li + li { margin-top: 8px; }
+  .app .nums .rt { white-space: nowrap; }
+  .app .nums .rt svg { width: 13px; height: 13px; margin-right: 3px; vertical-align: -1px; color: #ff9f0a; }
+  .app .nums small { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .app .nums .k { display: block; margin-bottom: 1px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .app .rk { display: flex; gap: 6px; align-items: flex-start; margin-top: auto; padding-top: 10px; font-size: 13px; line-height: 1.3; font-weight: 500; color: #0a5fd8; }
+  .app .rk svg { flex: none; width: 14px; height: 14px; margin-top: 1px; fill: currentColor; }
+
+  /* 4b. Cases: Tea Farm and the book (facts: product/CASES.md «Подтверждено» + «Дополнительно подтверждено», 19.12.2026) */
+  .case-k { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+  .case-k img { width: 36px; height: 36px; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 3px 6px -3px rgba(0,0,0,.28); }
+  .case-k .t { width: 36px; height: 36px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .shots img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; background: var(--bg-2); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
+  .shots .wide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .shots .tall { aspect-ratio: 3 / 4; }
+  .shots-cap { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  .steps { display: grid; gap: 12px; margin-top: 24px; }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: start; align-content: start; padding: 20px; border-radius: var(--r); }
+  .steps .t { grid-row: span 3; width: 48px; height: 48px; }
+  .steps .when { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .steps h3 { font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+  .steps p { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+  .book { display: grid; gap: 28px; margin-top: 28px; align-items: center; }
+  .book-cover { justify-self: center; width: min(260px, 70%); }
+  .book-cover img { display: block; width: 100%; height: auto; border-radius: 4px 10px 10px 4px; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.12), 0 24px 48px -20px rgba(0,0,0,.45); }
+  .book-text p { font-size: 17px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+  .book-text p + p { margin-top: 12px; }
+  .book-text b { color: var(--ink); font-weight: 600; }
+  .places { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .places li { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px 7px 9px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .places svg { width: 14px; height: 14px; color: var(--accent); }
+
+  /* 5. What I'm doing now: three cards, no links of their own */
+  .now { display: grid; gap: 12px; margin-top: 32px; }
+  .now li { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: start; padding: 22px 20px; border-radius: var(--r); }
+  .now .t { grid-row: span 2; }
+  .now h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.015em; }
+  .now p { font-size: 16px; line-height: 1.4; color: var(--ink-2); }
+  .after { display: flex; justify-content: center; margin-top: 32px; }
+
+  /* 6. Final: photo + the same button */
+  .final { padding: 80px 0 88px; background: radial-gradient(60% 55% at 50% 100%, rgba(10,132,255,.14), transparent 70%), #fff; }
+  .final img { width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(0,0,0,.08), 0 18px 30px -16px rgba(0,0,0,.4); }
+  .final .after { margin-top: 26px; }
+  .final .note { margin-top: 12px; text-align: center; }
+
+  footer { padding: 24px 0 32px; background: var(--bg-2); color: var(--ink-3); font-size: 13px; box-shadow: inset 0 .5px 0 rgba(0,0,0,.1); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+
+  /* Reveal (respects reduced motion) */
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv, .js .bars i, .js .icons50 img { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+  /* Owner previews: full-page shots with the header in place */
+  html.shot .top { position: static; }
+  html.shot .rv, html.shot .bars i, html.shot .icons50 img { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  @media (min-width: 560px) {
+    .story, .now { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 760px) {
+    :root { --pad: 40px; }
+    section { padding: 112px 0; }
+    .h2 { font-size: 52px; }
+    .sub { font-size: 21px; }
+    .hero { padding: 64px 0 88px; }
+    .hero-in { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; }
+    .hero h1 { font-size: 56px; }
+    .hero .lead { font-size: 21px; }
+    .stats { gap: 12px; margin-top: 48px; }
+    .stats li { padding: 22px 22px 20px; border-radius: 24px; }
+    .stats b { font-size: 44px; }
+    .stats span { font-size: 15px; }
+    .story { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
+    .story li { grid-template-columns: 1fr; gap: 6px; align-content: start; padding: 28px; }
+    .story .t { grid-row: auto; width: 64px; height: 64px; margin-bottom: 18px; }
+    .bento { grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 52px; }
+    .cell { padding: 36px; min-height: 260px; }
+    .cell--dl { grid-row: span 2; }
+    .cell--dl .big { font-size: min(140px, 11.5vw); }
+    .bars { left: 36px; right: 36px; bottom: 36px; height: 200px; gap: 10px; }
+    .icons50 { --g: 6px; }
+    .cell--plat { min-height: 0; }
+    .cell--plat .big { font-size: 48px; }
+    .plat .t { width: 64px; height: 64px; }
+    .apps8 { gap: 16px; margin-top: 40px; }
+    .app { padding: 22px 20px; } .app > img { width: 64px; height: 64px; }
+    .shots { grid-template-columns: 1.78fr 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .shots .wide { grid-column: auto; }
+    .shots img { border-radius: 24px; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .steps li { padding: 24px; }
+    .book { grid-template-columns: 300px 1fr; gap: 56px; margin-top: 44px; }
+    .book-cover { width: 100%; }
+    .book-text p { font-size: 19px; }
+    .now { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
+    .now li { grid-template-columns: 1fr; gap: 8px; align-content: start; padding: 28px; }
+    .now .t { grid-row: auto; width: 64px; height: 64px; margin-bottom: 14px; }
+    .after { margin-top: 44px; }
+    .final { padding: 120px 0 128px; }
+    .final img { width: 120px; height: 120px; }
+  }
+  @media (min-width: 1100px) {
+    .hero h1 { font-size: 68px; }
+    .apps8, .steps { grid-template-columns: repeat(4, 1fr); }
+    .steps li { grid-template-columns: 1fr; gap: 4px; } .steps .t { grid-row: auto; margin-bottom: 12px; }
+  }
+  @media (max-width: 359px) { .hero h1 { font-size: 34px; } .stats b { font-size: 24px; } .logo { font-size: 16px; } .top .btn { padding: 0 12px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<!-- Interface icons of /about: Lucide v1.94.0 (ISC) and the Instagram logo from Phosphor Icons (MIT). Licences: about/LICENSES.txt.
+     Generated by work/about/make-icons.js — edit MAP there, not this file. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  
+  <symbol id="i-ig" fill="currentColor" stroke="none" data-phosphor="instagram-logo" viewBox="0 0 256 256"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-grid"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="building-2"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+  <symbol id="i-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="laptop"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="chart-column"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="gamepad-2"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-lucide="video"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Vlad Chai, back to top">Vlad Chai</a>
+    <a class="btn js-follow" href="https://www.instagram.com/vlad.chai/" data-place="header"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Follow on Instagram</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Who + photo + numbers -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-in">
+        <div>
+          <p class="pill glass"><span class="t sm c2"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span>Apps · AI agents · build in public</p>
+          <h1 id="hero-title">I design and ship apps. <mark>50+</mark> since 2020.</h1>
+          <p class="lead">Office tools, PDF, printing, scanning, translation, AI voice notes and account security — for iOS, Mac and Android. Now I build with AI agents and show the process.</p>
+          <div class="cta">
+            <a class="btn js-follow" href="https://www.instagram.com/vlad.chai/" data-place="hero"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Follow on Instagram</a>
+            <p class="note">@vlad.chai · apps, AI agents and the real process</p>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="../vlad-01.jpg" width="800" height="1000" alt="Vlad Chai" fetchpriority="high">
+          <figcaption class="glass"><span class="t sm c1"><svg aria-hidden="true"><use href="#i-apps"/></svg></span><div><b>Vlad Chai</b><span>App maker · in tech since 2014</span></div></figcaption>
+        </figure>
+      </div>
+      <ul class="stats">
+        <li class="glass"><b>50+</b><span>apps shipped since 2020</span></li>
+        <li class="glass"><b>120M+</b><span>downloads</span></li>
+        <li class="glass"><b>2014</b><span>in tech since</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Path: 2014 → 2020 → 2026 (facts: EXPERTISE.md §3, §7; Marketing.md 19.12 «в IT с 2014, приложения с 2020, 50+ за 6 лет») -->
+  <section class="alt" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="story-title">Who I am, <em>in a minute</em></h2>
+      <ol class="story">
+        <li class="rv"><span class="t c1"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="yr">2014</span><h3>Started in IT</h3><p>Building internet products since 2014.</p></li>
+        <li class="rv"><span class="t c2"><svg aria-hidden="true"><use href="#i-apps"/></svg></span><span class="yr">2020</span><h3>First apps</h3><p>Shipped my first apps to the App Store. QR Code Reader, out since June 2020, is still live.</p></li>
+        <li class="rv"><span class="t c3"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="yr">2026</span><h3>50+ apps, now with AI agents</h3><p>50+ apps for iOS, Mac and Android, about 120M downloads. Today I build and check apps with AI agents.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Numbers (v5 bento) + every app icon -->
+  <section id="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="numbers-title">In numbers</h2>
+      <div class="bento">
+        <div class="cell cell--dl rv">
+          <b class="big count" data-to="120">120M+</b><span class="cap">downloads</span>
+          <div class="bars" aria-hidden="true" id="bars"></div>
+        </div>
+        <div class="cell soft rv">
+          <h3 class="ttl">Apps I’ve designed and shipped since 2020</h3>
+          <div class="icons50" aria-hidden="true" id="icons50"></div>
+        </div>
+        <div class="cell cell--plat soft rv">
+          <b class="big">iOS, Mac and Android</b>
+          <ul class="plat" aria-hidden="true">
+            <li><span class="t c1"><svg><use href="#i-ios"/></svg></span>iOS</li>
+            <li><span class="t c2"><svg><use href="#i-mac"/></svg></span>Mac</li>
+            <li><span class="t c6"><svg><use href="#i-android"/></svg></span>Android</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Apps people actually use (copied from v5 #showcase; no store links, no developer name) -->
+  <section class="alt" id="showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="showcase-title">Apps people actually use</h2>
+      <p class="sub rv">Public numbers from the App Store and Google Play, Dec 2026.</p>
+      <ul class="apps8">
+        <li class="app rv"><img src="../assets/apps/grid/12.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>QR Code Reader</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span></p><p class="yr">Since 2020</p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.5</span><small>240,897 ratings</small></li></ul></li>
+        <li class="app rv"><img src="../assets/apps/grid/03.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>PDF Editor</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span></p><p class="yr">Since 2020</p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.5</span><small>191,689 ratings</small></li></ul><p class="rk"><svg aria-hidden="true"><use href="#i-chart"/></svg>#40 Top Grossing Business, US, Dec 2026</p></li>
+        <li class="app rv"><img src="../assets/apps/grid/04.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>Authenticator App: 2FA</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-android"/></svg> Android</span></p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.1</span><small>72,414 ratings</small></li><li>10M+ downloads</li></ul></li>
+        <li class="app rv"><img src="../assets/apps/grid/08.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>AI Photo Translator</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span></p><p class="yr">Since 2021</p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.5</span><small>71,790 ratings</small></li></ul></li>
+        <li class="app rv"><img src="../assets/apps/grid/05.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>Printer</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span> · <span class="nw"><svg aria-hidden="true"><use href="#i-android"/></svg> Android</span></p><p class="yr">Since 2020</p><ul class="nums"><li><span class="k">iOS</span> <span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.0</span><small>27,729 ratings</small></li><li><span class="k">Android</span> 1M+ downloads</li></ul><p class="rk"><svg aria-hidden="true"><use href="#i-chart"/></svg>#54 Top Grossing Business, US, Dec 2026</p></li>
+        <li class="app rv"><img src="../assets/apps/grid/11.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>Spreadsheets</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span> · <span class="nw"><svg aria-hidden="true"><use href="#i-mac"/></svg> Mac</span></p><p class="yr">Since 2023</p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.6</span><small>17,552 ratings</small></li></ul></li>
+        <li class="app rv"><img src="../assets/apps/grid/02.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>Office 7</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-ios"/></svg> iOS</span> · <span class="nw"><svg aria-hidden="true"><use href="#i-mac"/></svg> Mac</span></p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.5</span><small>13,499 ratings</small></li></ul></li>
+        <li class="app rv"><img src="../assets/apps/grid/31.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><h3>Coin Identifier</h3><p class="pf"><span class="nw"><svg aria-hidden="true"><use href="#i-android"/></svg> Android</span></p><ul class="nums"><li><span class="rt"><svg aria-hidden="true"><use href="#i-star"/></svg>4.1</span><small>1,393 ratings</small></li><li>100K+ downloads</li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4b. Case: Tea Farm (product/CASES.md: Telegram mini app on TON; iOS v1.0 09.2023; The Open League hackathon 2024, «TON Hackathon Finalist» banner; TON Gateway Dubai 01–02.11.2024; LINE Dapp Portal / Kaia) -->
+  <section id="tea-farm" aria-labelledby="tea-farm-title">
+    <div class="wrap">
+      <p class="case-k rv"><img src="../assets/about/teafarm-icon.webp" width="128" height="128" alt="">Case · Tea Farm</p>
+      <h2 class="h2 rv" id="tea-farm-title">A tea hobby that became <em>a game</em></h2>
+      <p class="sub rv">I love Chinese tea. With friends, I turned that hobby into Tea Farm — a game in Telegram, built on TON.</p>
+      <div class="shots rv">
+        <img class="wide" src="../assets/about/teafarm-team.webp" width="1200" height="900" alt="The Tea Farm team at our stand at TON Gateway in Dubai" loading="lazy" decoding="async">
+        <img class="tall" src="../assets/about/teafarm-stand.webp" width="800" height="1067" alt="The Tea Farm stand with a tea set and a TON Hackathon Finalist banner" loading="lazy" decoding="async">
+        <img class="tall" src="../assets/about/teafarm-tea.webp" width="800" height="1067" alt="Vlad brewing tea for guests at the stand" loading="lazy" decoding="async">
+      </div>
+      <p class="shots-cap rv">Our stand at TON Gateway, Dubai, November 2024.</p>
+      <ol class="steps">
+        <li class="glass rv"><span class="t c6"><svg aria-hidden="true"><use href="#i-game"/></svg></span><span class="when">2023</span><h3>An idle game for iPhone</h3><p>Tea Farm started as a small idle game on iOS.</p></li>
+        <li class="glass rv"><span class="t c5"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span class="when">2024</span><h3>TON Hackathon finalist</h3><p>We made the finals of The Open League hackathon.</p></li>
+        <li class="glass rv"><span class="t c4"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="when">Nov 2024</span><h3>A stand at TON Gateway, Dubai</h3><p>We brought a tea ceremony to the stand and brewed tea for guests.</p></li>
+        <li class="glass rv"><span class="t c1"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="when">Next</span><h3>A version for LINE</h3><p>Tea Farm came to LINE through Kaia and the LINE Dapp Portal.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4c. Case: the book (product/CASES.md: Amazon Kindle, Russian edition; limited print run — number not shown; places are the owner's words, one place left out on request). No store link: the only button is Follow. Cover: author line removed. -->
+  <section class="alt" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <p class="case-k rv"><span class="t c6"><svg aria-hidden="true"><use href="#i-book"/></svg></span>Case · The book</p>
+      <h2 class="h2 rv" id="book-title">I wrote a book <em>about tea</em></h2>
+      <div class="book">
+        <figure class="book-cover rv"><img src="../assets/about/book-cover.webp" width="724" height="1024" alt="Cover of Tea Farm — A Book About Tea" loading="lazy" decoding="async"></figure>
+        <div class="book-text rv">
+          <p><b>Tea Farm — A Book About Tea.</b> It came out as a Kindle e-book on Amazon, in Russian.</p>
+          <p>We also printed a limited edition. Copies live in friends’ tea houses:</p>
+          <ul class="places" aria-label="Where the printed copies are">
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Dubai</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Moscow</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Krasnaya Polyana</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Thailand</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>New York</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Netherlands</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Spain</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Germany</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>Czechia</li>
+            <li class="glass"><svg aria-hidden="true"><use href="#i-pin"/></svg>England</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What I'm doing now (EXPERTISE.md §7: AI agents in building and checking apps; BRIEF.md: build in public) -->
+  <section id="now" aria-labelledby="now-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="now-title">What I’m doing <em>now</em></h2>
+      <ul class="now">
+        <li class="glass rv"><span class="t c5"><svg aria-hidden="true"><use href="#i-apps"/></svg></span><h3>My own products</h3><p>Apps I design and ship myself, from the first screen to the store page.</p></li>
+        <li class="glass rv"><span class="t c2"><svg aria-hidden="true"><use href="#i-bot"/></svg></span><h3>AI agents</h3><p>I build and check apps with AI agents: code, design reviews and checks before release.</p></li>
+        <li class="glass rv"><span class="t c4"><svg aria-hidden="true"><use href="#i-video"/></svg></span><h3>Build in public</h3><p>Reels and carousels about apps, design and AI — the real process, not staged.</p></li>
+      </ul>
+      <div class="after rv"><a class="btn js-follow" href="https://www.instagram.com/vlad.chai/" data-place="now"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Follow on Instagram</a></div>
+    </div>
+  </section>
+
+  <!-- 6. Final -->
+  <section class="final center" id="follow" aria-labelledby="follow-title">
+    <div class="wrap">
+      <img src="../vlad-01.jpg" width="240" height="240" alt="" loading="lazy">
+      <h2 class="h2 rv" id="follow-title">Follow <em>the build</em></h2>
+      <p class="sub rv">New apps, AI agents at work and what I learn along the way.</p>
+      <div class="after"><a class="btn js-follow" href="https://www.instagram.com/vlad.chai/" data-place="final"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Follow on Instagram</a></div>
+      <p class="note">@vlad.chai</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><span>© 2026 Vlad Chai</span><span>Not affiliated with Apple or Google.</span></div>
+  </div>
+</footer>
+
+<script>
+  /* Counter stub (same idea as VC.send in v5 ab.js): events go to the console and localStorage only.
+     PLUG A COUNTER later with one line, e.g.:
+       VC.send = function (e) { window.goatcounter && goatcounter.count({ path: '/ev/' + e.name + '/' + e.src, title: e.name, event: true }); };
+     The click is not delayed: the link opens as usual; a real counter should send with navigator.sendBeacon. */
+  (function () {
+    var VC = window.VC = window.VC || {}; VC.page = 'about'; if (!('send' in VC)) VC.send = null;
+    function param(n) { var m = location.search.match(new RegExp('[?&]' + n + '=([^&#]*)')); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; } }
+    function clean(s) { return String(s || '').replace(/[^a-z0-9_\-]/gi, '').slice(0, 40).toLowerCase(); }
+    VC.src = clean(param('src')) || 'direct';
+    VC.track = function (name, data) {
+      var e = { name: name, page: VC.page, src: VC.src, t: new Date().toISOString() }, k;
+      if (data) for (k in data) e[k] = data[k];
+      try { console.log('[track]', name, e); } catch (err) {}
+      try { var a = JSON.parse(localStorage.getItem('vc_events') || '[]'); a.push(e); if (a.length > 300) a = a.slice(-300); localStorage.setItem('vc_events', JSON.stringify(a)); } catch (err) {}
+      if (typeof VC.send === 'function') { try { VC.send(e); } catch (err) {} }
+      return e;
+    };
+    VC.track('visit');
+
+    /* Follow link — the only place that changes it (web URL and username come from build.js).
+       Inside Instagram's in-app browser only: iOS → app scheme, Android → intent:// with the web profile as fallback.
+       Everywhere else the plain https link stays (Safari opens the app by universal link). Same tab (no new-tab target), no auto-redirect. */
+    var IG_USER = 'vlad.chai', WEB = 'https://www.instagram.com/vlad.chai/', ua = navigator.userAgent || '', follow = WEB;
+    if (/Instagram/i.test(ua)) {
+      if (/Android/i.test(ua)) follow = 'intent://instagram.com/_u/' + IG_USER + '#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end';
+      else if (/iPhone|iPad|iPod/i.test(ua)) follow = 'instagram://user?username=' + IG_USER;
+    }
+    VC.follow = follow;
+    var links = document.querySelectorAll('.js-follow');
+    for (var f = 0; f < links.length; f++) links[f].setAttribute('href', follow);
+    for (var i = 0; i < links.length; i++) links[i].addEventListener('click', function () { VC.track('follow_click', { place: this.getAttribute('data-place') || '', link: follow === WEB ? 'web' : (follow.indexOf('intent:') === 0 ? 'android_intent' : 'ios_scheme') }); });
+  })();
+
+  (function () {
+    var doc = document, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 12 bars, one per 10M downloads (decorative)
+    var b = doc.getElementById('bars'), h = '';
+    if (b) { for (var i = 0; i < 12; i++) h += '<i style="--h:' + Math.round(14 + Math.pow((i + 1) / 12, 1.6) * 86) + '%;--i:' + i + '"></i>'; b.innerHTML = h; }
+    // Every app icon, decorative, no names on the page (../assets/apps/grid/01–95.webp, same as the v5 landing)
+    var g = doc.getElementById('icons50'), t = '';
+    if (g) { for (var j = 0; j < 95; j++) t += '<img src="../assets/apps/grid/' + (j < 9 ? '0' : '') + (j + 1) + '.webp" width="128" height="128" alt="" loading="lazy" decoding="async" style="--i:' + j + '">'; g.innerHTML = t; }
+    if (!('IntersectionObserver' in window)) return;
+    doc.documentElement.classList.add('js');
+    function count(el) {
+      var to = +el.getAttribute('data-to'), t0 = null;
+      if (reduce || doc.documentElement.classList.contains('shot')) return;
+      function step(ts) { if (doc.documentElement.classList.contains('shot')) { el.textContent = to + 'M+'; return; } if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * e) + 'M+'; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+        var c = e.target.querySelector('.count'); if (c) count(c); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    doc.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
