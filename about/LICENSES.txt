@@ -88,6 +88,8 @@ Added 19.12.2026 (also used on the main page):
 
 6. Flag of the United Arab Emirates — Wikimedia Commons, public domain.
 
-7. Laurel in the rating badges — our own asset (onboarding of PDF Editor, "introWelcomeLaurel").
+7. Laurel in the rating badges: drawn for this site.
 
 The MIT License text above applies to the MIT-licensed sets listed here with their own copyright lines.
+
+8. iPhone frames in the app pictures: mock-ups of our own iOS app screens made with Apple Design Resources (iPhone 17 Pro). Copyright Apple Inc., used under the Apple Design Resources License.
