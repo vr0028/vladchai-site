@@ -1,6 +1,6 @@
 # Vlad Chai
 
-> Vlad Chai is a product designer, product manager and vibe coder. Since 2020 he has designed 94 apps. 50 of them shipped, with 126 million downloads in total. Since September 2026 he builds whole apps himself with AI, using Claude and OpenAI.
+> Vlad Chai is a product designer, product manager and vibe coder. Since 2020 he has designed 94 apps with 126 million downloads in total. Since September 2026 he builds whole apps himself with AI, using Claude and OpenAI.
 
 Website: https://vladchai.com/
 
