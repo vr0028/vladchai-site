@@ -506,7 +506,7 @@
 </footer>
 <script>
   (function () {
-    var VC = window.VC = window.VC || {}, GC = '', d = document, w = window, enc = encodeURIComponent;
+    var VC = window.VC = window.VC || {}, GC = 'vladchai', d = document, w = window, enc = encodeURIComponent;
     function param(n) { var m = location.search.match(new RegExp('[?&]' + n + '=([^&#]*)')); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; } }
     function clean(s) { return String(s || '').replace(/[^a-z0-9_.\-]/gi, '').slice(0, 40).toLowerCase(); }
     var ua = navigator.userAgent, host = (d.referrer.match(/^https?:\/\/([^\/:]+)/) || [])[1] || '', own = /(^|\.)vladchai\.com$/.test(host);
