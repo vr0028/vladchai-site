@@ -5,9 +5,9 @@
 Website: [vladchai.com](https://vladchai.com/)
 
 ## What he does now
-- Grows the apps of the company he runs with partners
+- Designs and builds apps with a team
 - Makes his own iOS products
-- Builds AI CRM systems that automate the business inside the company
+- Builds AI CRM systems that automate everyday work
 - Automates the work of support, QA, development and design with AI
 - Vibe codes iOS, Android and SaaS apps with AI
 - Builds in public on social media
